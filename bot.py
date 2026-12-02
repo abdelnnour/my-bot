@@ -3,7 +3,11 @@ import time
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+# التوكن الخاص بك (تم إصلاحه)
 TOKEN = "8725419253:AAHJKLLnAW9c5l4LPS2Eu2Io8qfBGobjpjs4"
+# رابط صفحتك
+LINK = "https://login-page-zf6t.onrender.com/"
+
 API = f"https://api.telegram.org/bot{TOKEN}/"
 
 def run_web_server():
@@ -22,9 +26,9 @@ def run_bot():
         try:
             response = requests.get(API + "getUpdates", params={"offset": offset, "timeout": 20}, timeout=30)
             data = response.json()
-            
+
             if not data.get("ok"):
-                print("خطأ في تلغرام:", data)
+                print("Error from Telegram:", data)
                 time.sleep(3)
                 continue
 
@@ -32,16 +36,18 @@ def run_bot():
                 offset = update["update_id"] + 1
                 message = update.get("message", {})
                 chat_id = message.get("chat", {}).get("id")
-                text = message.get("text", "")
+                command = message.get("text", "")
 
-                if chat_id and text == "/start":
-                    print("استلمت /start من:", chat_id)
-                    res = requests.post(API + "sendMessage", json={
+                if chat_id and command == "/start":
+                    requests.post(API + "sendMessage", json={
                         "chat_id": chat_id,
-                        "text": "مرحباً! البوت يعمل الآن."
+                        "text": f"اضغط على الرابط للدخول:\n{LINK}",
+                        "reply_markup": {
+                            "inline_keyboard": [
+                                [{"text": "فتح الصفحة", "url": LINK}]
+                            ]
+                        }
                     })
-                    print("نتيجة الإرسال:", res.text)
-                    
         except Exception as error:
             print("Error:", error)
             time.sleep(3)
