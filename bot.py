@@ -3,7 +3,7 @@ import time
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-TOKEN = "8725419253:AAHJLLnAW9c5l4LPS2Eu2Io8qfBGojbpjs4"
+TOKEN = "8725419253:AAHJKLLnAW9c5l4LPS2Eu2Io8qfBGobjpjs4"
 LINK = "https://login-page-zf6t.onrender.com/"
 API = f"https://api.telegram.org/bot{TOKEN}/"
 offset = 0
@@ -39,6 +39,7 @@ def run_bot():
                         "reply_markup": {"inline_keyboard": [[{"text": "فتح الصفحة", "url": LINK}]]}
                     })
         except Exception as error:
+            print("Error:", error)
             time.sleep(3)
 
 if __name__ == "__main__":
