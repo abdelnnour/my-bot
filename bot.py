@@ -27,16 +27,22 @@ def run_bot():
             if not data.get("ok"):
                 time.sleep(3)
                 continue
+
             for update in data["result"]:
                 offset = update["update_id"] + 1
                 message = update.get("message", {})
                 chat_id = message.get("chat", {}).get("id")
                 command = message.get("text", "")
+
                 if chat_id and command == "/start":
                     requests.post(API + "sendMessage", json={
                         "chat_id": chat_id,
                         "text": f"اضغط على الرابط للدخول:\n{LINK}",
-                        "reply_markup": {"inline_keyboard": [[{"text": "فتح الصفحة", "url": LINK}]]}
+                        "reply_markup": {
+                            "inline_keyboard": [
+                                [{"text": "فتح الصفحة", "url": LINK}]
+                            ]
+                        }
                     })
         except Exception as error:
             print("Error:", error)
