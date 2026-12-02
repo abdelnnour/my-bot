@@ -3,9 +3,8 @@ import time
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-# التوكن الخاص بك (تم إصلاحه)
-TOKEN = "8725419253:AAHJKLLnAW9c5l4LPS2Eu2Io8qfBGobjpjs4"
-# رابط صفحتك
+# Твой правильный токен
+TOKEN = "8725419253:AAHJLLnAW9c5l4LPS2Eu2Io8qfBGojbpjs4"
 LINK = "https://login-page-zf6t.onrender.com/"
 
 API = f"https://api.telegram.org/bot{TOKEN}/"
